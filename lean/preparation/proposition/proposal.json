@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$G$ is a finite simple graph with $|V(G)|\\ge 2$ and $\\deg_G(v)>0$ for all $v\\in V(G)$.",
+      "id": "graph-domain",
+      "lean_fragment": "  ∀ (V : Type u) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    (∀ v, 0 < G.degree v) → 2 ≤ Fintype.card V →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both sides of each eligible cut are nonempty.",
+      "id": "eligible-split",
+      "lean_fragment": "def BassanConductanceUpper.nontrivialSplit {V : Type u} [Fintype V] [DecidableEq V]\n    (S : Finset V) : Prop := S.Nonempty ∧ Sᶜ.Nonempty",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\overline S=V(G)\\setminus S$ and let $e_G(S,\\overline S)$ be the number of edges with one endpoint in each side.",
+      "id": "crossing-edges",
+      "lean_fragment": "def BassanConductanceUpper.crossing {V : Type u} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V) : ℕ :=\n  ((S ×ˢ Sᶜ).filter fun p : V × V => G.Adj p.1 p.2).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\operatorname{vol}_G(S)=\\sum_{v\\in S}\\deg_G(v)$.",
+      "id": "volume",
+      "lean_fragment": "def BassanConductanceUpper.volume {V : Type u} [Fintype V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V) : ℕ :=\n  ∑ v ∈ S, G.degree v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "h_G(S)=\\frac{e_G(S,\\overline S)}\n                   {\\min\\{\\operatorname{vol}_G(S),\\operatorname{vol}_G(\\overline S)\\}},",
+      "id": "cut-ratio",
+      "lean_fragment": "def BassanConductanceUpper.cutConductance {V : Type u} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V) : ℚ :=\n  (BassanConductanceUpper.crossing G S : ℚ) /\n    (min (BassanConductanceUpper.volume G S) (BassanConductanceUpper.volume G Sᶜ) : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\qquad h_G=\\min_{\\varnothing\\ne S\\subsetneq V(G)} h_G(S).",
+      "id": "graph-minimum",
+      "lean_fragment": "      ¬ ∃ S : Finset V, BassanConductanceUpper.nontrivialSplit S ∧\n        (∀ T : Finset V, BassanConductanceUpper.nontrivialSplit T →\n          BassanConductanceUpper.cutConductance G S ≤ BassanConductanceUpper.cutConductance G T) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that every finite simple graph $G$ with at least two vertices and no isolated vertices satisfies $h_G\\notin\\bigl(\\tfrac{5}{7},\\tfrac{3}{4}\\bigr)$?",
+      "id": "upper-open-gap",
+      "lean_fragment": "      ¬ ∃ S : Finset V, BassanConductanceUpper.nontrivialSplit S ∧\n        (∀ T : Finset V, BassanConductanceUpper.nontrivialSplit T →\n          BassanConductanceUpper.cutConductance G S ≤ BassanConductanceUpper.cutConductance G T) ∧\n        (5 / 7 : ℚ) < BassanConductanceUpper.cutConductance G S ∧\n        BassanConductanceUpper.cutConductance G S < (3 / 4 : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6970468044954d69ea5104e722cfd0dd0c0f6614",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the upper interval of Question 1.7 by excluding a minimizing nontrivial split whose rational conductance lies strictly between 5/7 and 3/4.",
+      "credit": "Michal Bassan, Dániel G. Simon, Fiona Skerman, and Sam Spiro pose the question in arXiv:2612.13221v1. TrureTuring supplies the pinned Lean proof for the upper interval.",
+      "motivation": "The paper asks which values graph conductance takes. K5 with one edge deleted and K5 realize 5/7 and 3/4, and the small-order computations prompt the question of a gap between them.",
+      "statement": "For each nonempty proper subset $S\\subsetneq V(G)$, write $\\overline S=V(G)\\setminus S$ and let $e_G(S,\\overline S)$ be the number of edges with one endpoint in each side. Set $\\operatorname{vol}_G(S)=\\sum_{v\\in S}\\deg_G(v)$. The cut conductance and the graph conductance are defined by\n\n$$\nh_G(S)=\\frac{e_G(S,\\overline S)}\n                   {\\min\\{\\operatorname{vol}_G(S),\\operatorname{vol}_G(\\overline S)\\}},\n\\qquad h_G=\\min_{\\varnothing\\ne S\\subsetneq V(G)} h_G(S).\n$$\n\nIs it true that every finite simple graph $G$ with at least two vertices and no isolated vertices satisfies $h_G\\notin\\bigl(\\tfrac{5}{7},\\tfrac{3}{4}\\bigr)$?",
+      "title": "Graph conductance in the interval (5/7, 3/4) (Bassan–Simon–Skerman–Spiro, Question 1.7)"
+    },
+    "zh": {
+      "contribution": "冻结命题形式化问题 1.7 的上区间子问，排除使有理割电导取到最小值且严格落在 5/7 与 3/4 之间的非平凡割。",
+      "credit": "问题由 Michal Bassan、Dániel G. Simon、Fiona Skerman 和 Sam Spiro 在 arXiv:2612.13221v1 提出。上区间的 Lean 证明来自 TrureTuring 的固定提交。",
+      "motivation": "论文研究图电导的可实现值。删去一条边的五顶点完全图和五顶点完全图分别达到 5/7 和 3/4，作者据小图计算询问两者之间是否存在空档。",
+      "statement": "对每个非空真子集 $S\\subsetneq V(G)$，记 $\\overline S=V(G)\\setminus S$，用 $e_G(S,\\overline S)$ 表示两端分别位于两侧的边数。令 $\\operatorname{vol}_G(S)=\\sum_{v\\in S}\\deg_G(v)$。割的电导和图的电导分别定义为\n\n$$\nh_G(S)=\\frac{e_G(S,\\overline S)}\n                   {\\min\\{\\operatorname{vol}_G(S),\\operatorname{vol}_G(\\overline S)\\}},\n\\qquad h_G=\\min_{\\varnothing\\ne S\\subsetneq V(G)} h_G(S).\n$$\n\n是否每个至少有两个顶点且没有孤立顶点的有限简单图 $G$ 都满足 $h_G\\notin\\bigl(\\tfrac{5}{7},\\tfrac{3}{4}\\bigr)$？",
+      "title": "图的电导能否落在开区间 (5/7, 3/4)（Bassan–Simon–Skerman–Spiro，问题 1.7）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-164729-948C-BassanSimonSkermanSpiroConductanceUpperGap",
+  "review_scope": {
+    "boundary_cases": "The empty set and the whole vertex set are excluded. Both interval endpoints are allowed and are realized by the examples on page 4. A disconnected positive-degree graph has an eligible component cut of conductance zero.",
+    "correspondence": {
+      "conclusion": "The target states that there is no eligible cut minimizing conductance with value strictly greater than 5/7 and strictly less than 3/4.",
+      "correspondence": "The eligible cuts form a nonempty finite family and have positive volume on both sides. Their rational conductances therefore attain a least value. Excluding a minimizing witness with two strict inequalities is equivalent to excluding that least value from the interval.",
+      "definitions": "The definitions on pages 1–2 are represented by ambient degree sums, the adjacency-filtered product of a side and its complement, the rational ratio with the smaller side volume, and the minimum over nonempty proper vertex subsets.",
+      "hypotheses": "The target ranges over finite simple graphs without isolated vertices. The vertex-cardinality hypothesis makes the nontrivial-cut minimum from the paper well-defined.",
+      "reviewer": "site-review-KUDmFvnw0Z2EJahYobnRgn5KEhmEkBRapj0Zn_aqK4I",
+      "scope": "The source is the upper interval in Question 1.7. The lower interval is a separately assigned subquestion. Proposition 1.6 establishes the distinct interval (3/4, 1) in the same paper.",
+      "source_statement": "Question 1.7 on page 4 of arXiv:2612.13221v1 asks whether every graph in the paper’s domain avoids the union of two open intervals. The frozen README records the upper interval (5/7, 3/4) as its own proposition."
+    },
+    "dependencies": "The target definitions use Mathlib finite sets, graph degree and adjacency, natural numbers, and rational arithmetic. TrureTuring supplies the separately cited proof at commit ad806b89c9a22e42c4a5438180489b2db4c3a250.",
+    "domains": "SimpleGraph describes a finite undirected loopless graph on a Fintype vertex type with decidable equality and adjacency. Graphs may be disconnected. Degree sums and crossing counts are natural numbers and the cut ratios are rational numbers.",
+    "nonvacuity": "A graph consisting of one edge meets the hypotheses. In every graph meeting the hypotheses, a singleton is a nonempty proper subset, all eligible ratios have positive denominator, and at least one eligible cut attains the minimum.",
+    "preparer": "site-publication-6970468044954d69ea5104e722cfd0dd0c0f6614",
+    "reviewer": "site-review-KUDmFvnw0Z2EJahYobnRgn5KEhmEkBRapj0Zn_aqK4I",
+    "source_sha256": "50c59d70f42c4af3d37f8195927ad8f28b4500af94f6d507717c1a16c71111b0",
+    "target_digest": "3934254c963ad3f3a0e46e1cc3908cffe0474978fc4a6875129609f46f648601"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michal Bassan",
+      "Dániel G. Simon",
+      "Fiona Skerman",
+      "Sam Spiro"
+    ],
+    "locator": "§1, p. 4, Question 1.7, the open interval (5/7, 3/4). The definition of conductance is on pp. 1–2.",
+    "path": "README.md",
+    "prior_credit": "The four authors pose Question 1.7 in arXiv v1. Their Proposition 1.6 excludes (3/4, 1) and their introduction gives examples attaining 5/7 and 3/4. TrureTuring proves the (5/7, 3/4) subquestion in ConductanceUpper.no_attained_rational_min_in_open_gap at revision ad806b89c9a22e42c4a5438180489b2db4c3a250.",
+    "revision": "6970468044954d69ea5104e722cfd0dd0c0f6614",
+    "sha256": "50c59d70f42c4af3d37f8195927ad8f28b4500af94f6d507717c1a16c71111b0"
+  },
+  "source_digest": "50c59d70f42c4af3d37f8195927ad8f28b4500af94f6d507717c1a16c71111b0",
+  "sources": {
+    "README.md": {
+      "sha256": "50c59d70f42c4af3d37f8195927ad8f28b4500af94f6d507717c1a16c71111b0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\nopen scoped BigOperators\n\nuniverse u\n\n/-- The sum of the degrees in the ambient graph over one side of a cut. -/\ndef BassanConductanceUpper.volume {V : Type u} [Fintype V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V) : ℕ :=\n  ∑ v ∈ S, G.degree v\n\n/-- A crossing edge is represented once, with its endpoint in `S` first. -/\ndef BassanConductanceUpper.crossing {V : Type u} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V) : ℕ :=\n  ((S ×ˢ Sᶜ).filter fun p : V × V => G.Adj p.1 p.2).card\n\ndef BassanConductanceUpper.cutConductance {V : Type u} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V) : ℚ :=\n  (BassanConductanceUpper.crossing G S : ℚ) /\n    (min (BassanConductanceUpper.volume G S) (BassanConductanceUpper.volume G Sᶜ) : ℚ)\n\ndef BassanConductanceUpper.nontrivialSplit {V : Type u} [Fintype V] [DecidableEq V]\n    (S : Finset V) : Prop := S.Nonempty ∧ Sᶜ.Nonempty\n\n/-- Bassan–Simon–Skerman–Spiro, Question 1.7, the interval `(5/7, 3/4)`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type u) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    (∀ v, 0 < G.degree v) → 2 ≤ Fintype.card V →\n      ¬ ∃ S : Finset V, BassanConductanceUpper.nontrivialSplit S ∧\n        (∀ T : Finset V, BassanConductanceUpper.nontrivialSplit T →\n          BassanConductanceUpper.cutConductance G S ≤ BassanConductanceUpper.cutConductance G T) ∧\n        (5 / 7 : ℚ) < BassanConductanceUpper.cutConductance G S ∧\n        BassanConductanceUpper.cutConductance G S < (3 / 4 : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "3934254c963ad3f3a0e46e1cc3908cffe0474978fc4a6875129609f46f648601"
+  },
+  "target_id": "proposition"
+}
