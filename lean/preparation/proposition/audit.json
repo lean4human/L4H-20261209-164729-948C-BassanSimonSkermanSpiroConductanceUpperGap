@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order two is included. The empty vertex set has no eligible cut, and a singleton graph would have an isolated vertex.",
+      "clause": "graph-domain",
+      "conclusion": "For every graph in this domain the conductance avoids the upper open interval of Question 1.7.",
+      "definitions": "SimpleGraph supplies symmetric, irreflexive adjacency and Fintype makes the vertex set finite. Vertex degrees count neighbours in the ambient graph.",
+      "dependencies": "The domain uses Mathlib SimpleGraph and finite cardinality. Decidability instances supply finite operations and do not restrict the class of finite simple graphs.",
+      "hypotheses": "Positive degree excludes isolated vertices. Cardinality at least two makes the minimum in the paper a minimum over a nonempty family.",
+      "nonvacuity": "The two-vertex single-edge graph is an instance of the entire graph domain, including positive degrees.",
+      "quantifiers": "The target universally quantifies the finite vertex type, its graph and the needed decision instances. The degree condition is universal over vertices.",
+      "scope_and_credit": "The finite simple graph convention and the exclusion of isolated vertices come from pages 1–2 of Bassan, Simon, Skerman, and Spiro.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty or full side fails one of the two conjuncts. Singleton cuts are allowed when a second vertex exists.",
+      "clause": "eligible-split",
+      "conclusion": "Exactly the cuts specified by the source enter the minimum for graph conductance.",
+      "definitions": "Finset complement is relative to the full finite vertex type. The conjunction of nonempty side and nonempty complement is equivalent to being a nonempty proper subset.",
+      "dependencies": "The split predicate uses only finite sets and the complement in the ambient vertex type.",
+      "hypotheses": "The graph has at least two vertices. Positive degrees imply positive volume of both sides of every eligible split.",
+      "nonvacuity": "Choosing one vertex yields an eligible cut whenever the graph has at least two vertices.",
+      "quantifiers": "The same eligibility predicate is applied to the minimizing witness S and every competing finite vertex subset T.",
+      "scope_and_credit": "Page 1 defines conductance over nonempty proper subsets, and the frozen README explicitly requires both sides to be nonempty.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There may be zero crossing edges in an eligible cut. The count correctly permits this in disconnected graphs.",
+      "clause": "crossing-edges",
+      "conclusion": "The natural number crossing count is the paper’s e_G(S, complement of S) in the numerator of the cut ratio.",
+      "definitions": "Filtering S times its complement by adjacency counts exactly one ordered pair per crossing edge, with the first vertex on the S side.",
+      "dependencies": "The count uses Mathlib adjacency and the finite-set product, filter and cardinality operations.",
+      "hypotheses": "The same ambient finite simple graph supplies adjacency throughout. Disjoint sides select an orientation for each crossing edge.",
+      "nonvacuity": "The sole edge of the two-vertex single-edge graph crosses either singleton cut and is counted once.",
+      "quantifiers": "The crossing count is defined for an arbitrary vertex subset and used at each eligible subset in the graph minimum.",
+      "scope_and_credit": "The crossing-edge definition is on page 1. The same product count appears in the pinned ConductanceUpper.crossing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty side would have volume zero and is ineligible. A singleton volume is the degree of its unique vertex.",
+      "clause": "volume",
+      "conclusion": "The two source volumes agree with the natural numbers compared to form the denominator.",
+      "definitions": "The sum is over the vertices of the side and uses each vertex’s degree in the full graph, including its edges crossing the cut.",
+      "dependencies": "The function combines Mathlib finite sums and SimpleGraph.degree. ConnectedDensity.lean defines the same degree sum at line 29.",
+      "hypotheses": "The two sides are nonempty at eligible cuts, and every term in their degree sums is positive under the graph hypotheses.",
+      "nonvacuity": "Every eligible side has positive volume. The two volumes for a singleton cut in the one-edge graph are both one.",
+      "quantifiers": "The volume function takes any finite side. The cut ratio applies it separately to the chosen side and to its complement.",
+      "scope_and_credit": "The volume is the ambient degree sum in the authors’ ordinary conductance definition on page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal volumes give the same denominator on either side. A cut with no crossing edges has ratio zero.",
+      "clause": "cut-ratio",
+      "conclusion": "The value used for comparing eligible cuts is exactly h_G(S) from the source.",
+      "definitions": "The numerator and the smaller natural-number volume are cast to the rationals before division, matching ordinary graph conductance.",
+      "dependencies": "The ratio depends on the two frozen counting definitions and rational division. UpperInterval.lean lines 660–661 use the corresponding upstream definitions.",
+      "hypotheses": "Positive degrees and nonempty sides guarantee that the smaller volume is strictly positive, so the denominator represents the source ratio.",
+      "nonvacuity": "For the one-edge graph a singleton cut has crossing count one and smaller side volume one, so the ratio is defined and equals one.",
+      "quantifiers": "For each eligible finite subset, evaluate one rational cut ratio using the crossing count and both side volumes.",
+      "scope_and_credit": "Page 1 gives ordinary conductance as crossing edges divided by the smaller side volume. The modified-conductance formula on page 2 is a separate definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The non-strict comparison permits ties. Neither an empty side nor the full vertex set participates in the comparison.",
+      "clause": "graph-minimum",
+      "conclusion": "The witness inequality evaluates graph conductance as the least value over the same cuts as in the paper.",
+      "definitions": "The predicate uses an attained minimum over the finite family of eligible subsets. Every minimal witness has the same numerical value.",
+      "dependencies": "The minimum characterization uses finite sets and the order on rationals, with no additional graph assumptions.",
+      "hypotheses": "The vertex count ensures an eligible singleton, and positive side volumes make all the finitely many rational ratios well-defined.",
+      "nonvacuity": "A finite nonempty collection of rational cut values has a least element attained by at least one eligible subset.",
+      "quantifiers": "The witness S is eligible and its cut conductance is at most the cut conductance of every eligible finite subset T.",
+      "scope_and_credit": "The minimum is the authors’ final formula on page 1. The pinned theorem uses the same universal comparison between eligible subsets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Values 5/7 and 3/4 satisfy the exclusion and the paper gives endpoint examples. A single cut in the interval would need to attain the minimum to refute the target.",
+      "clause": "upper-open-gap",
+      "conclusion": "Negating that existential is equivalent to stating that h_G lies outside this open interval. The solution proves this positive target.",
+      "definitions": "The two rational comparisons describe membership in the open interval (5/7, 3/4). The minimality clause identifies the cut value with h_G.",
+      "dependencies": "The target uses rational order and the frozen cut definitions. ConductanceUpper.no_attained_rational_min_in_open_gap supplies the proof at the pinned revision.",
+      "hypotheses": "The paper’s positive-degree finite simple graph domain is retained, with at least two vertices so that a minimizing cut exists.",
+      "nonvacuity": "The eligible family always has an attained minimum. The assertion excludes a value of that minimum, so the representation does not rely on absent witnesses.",
+      "quantifiers": "For every admissible graph, the target denies existence of an eligible minimizing cut that satisfies both strict comparisons.",
+      "scope_and_credit": "Bassan, Simon, Skerman, and Spiro pose both intervals in Question 1.7 on page 4. TrureTuring proves the upper interval. Proposition 1.6 treats (3/4, 1).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c2c5e50c822e4ff4392eb9e45ea1f9238135b114e1316ea2e134acdd4aa23b0b",
+  "repository": "lean4human/L4H-20261209-164729-948C-BassanSimonSkermanSpiroConductanceUpperGap",
+  "reviewer_operation": "site-review-KUDmFvnw0Z2EJahYobnRgn5KEhmEkBRapj0Zn_aqK4I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover the finite simple graph domain, positive degrees, existence of a nontrivial split, the crossing count and degree sums, the cut ratio, the attained graph minimum and the strict upper open interval of Question 1.7. These reproduce the definition on pages 1–2 and the selected subquestion on page 4. The frozen graph minimum is well-defined because the eligible cuts exist, are finite in number and have positive denominators. The adjacent lower interval and the paper’s proved interval above 3/4 have their own source locations.",
+  "source_digest": "50c59d70f42c4af3d37f8195927ad8f28b4500af94f6d507717c1a16c71111b0",
+  "target_id": "proposition"
+}
