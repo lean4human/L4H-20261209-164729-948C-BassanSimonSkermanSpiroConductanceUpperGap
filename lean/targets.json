@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-164729-948C-BassanSimonSkermanSpiroConductanceUpperGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonempty proper subset $S\\subsetneq V(G)$, write $\\overline S=V(G)\\setminus S$ and let $e_G(S,\\overline S)$ be the number of edges with one endpoint in each side. Set $\\operatorname{vol}_G(S)=\\sum_{v\\in S}\\deg_G(v)$. The cut conductance and the graph conductance are defined by\n\n$$\nh_G(S)=\\frac{e_G(S,\\overline S)}\n                   {\\min\\{\\operatorname{vol}_G(S),\\operatorname{vol}_G(\\overline S)\\}},\n\\qquad h_G=\\min_{\\varnothing\\ne S\\subsetneq V(G)} h_G(S).\n$$\n\nIs it true that every finite simple graph $G$ with at least two vertices and no isolated vertices satisfies $h_G\\notin\\bigl(\\tfrac{5}{7},\\tfrac{3}{4}\\bigr)$?",
+          "title": "Graph conductance in the interval (5/7, 3/4) (Bassan–Simon–Skerman–Spiro, Question 1.7)",
+          "value": "The question tests for a gap between the realized conductances $\\tfrac{5}{7}$ of a five-vertex clique with one edge deleted and $\\tfrac{3}{4}$ of the five-vertex clique."
+        },
+        "zh": {
+          "statement": "对每个非空真子集 $S\\subsetneq V(G)$，记 $\\overline S=V(G)\\setminus S$，用 $e_G(S,\\overline S)$ 表示两端分别位于两侧的边数。令 $\\operatorname{vol}_G(S)=\\sum_{v\\in S}\\deg_G(v)$。割的电导和图的电导分别定义为\n\n$$\nh_G(S)=\\frac{e_G(S,\\overline S)}\n                   {\\min\\{\\operatorname{vol}_G(S),\\operatorname{vol}_G(\\overline S)\\}},\n\\qquad h_G=\\min_{\\varnothing\\ne S\\subsetneq V(G)} h_G(S).\n$$\n\n是否每个至少有两个顶点且没有孤立顶点的有限简单图 $G$ 都满足 $h_G\\notin\\bigl(\\tfrac{5}{7},\\tfrac{3}{4}\\bigr)$？",
+          "title": "图的电导能否落在开区间 (5/7, 3/4)（Bassan–Simon–Skerman–Spiro，问题 1.7）",
+          "value": "删去一条边的五顶点完全图的电导为 $\\tfrac{5}{7}$，五顶点完全图的电导为 $\\tfrac{3}{4}$。本问确定这两个可实现值之间是否存在空档。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michal Bassan",
+          "Dániel G. Simon",
+          "Fiona Skerman",
+          "Sam Spiro"
+        ],
+        "locator": "§1, p. 4, Question 1.7, the open interval (5/7, 3/4). The definition of conductance is on pp. 1–2.",
+        "path": "README.md",
+        "prior_credit": "The four authors pose Question 1.7 in arXiv v1. Their Proposition 1.6 excludes (3/4, 1) and their introduction gives examples attaining 5/7 and 3/4. TrureTuring proves the (5/7, 3/4) subquestion in ConductanceUpper.no_attained_rational_min_in_open_gap at revision ad806b89c9a22e42c4a5438180489b2db4c3a250.",
+        "revision": "6970468044954d69ea5104e722cfd0dd0c0f6614",
+        "sha256": "50c59d70f42c4af3d37f8195927ad8f28b4500af94f6d507717c1a16c71111b0"
+      },
+      "state": "preparing",
+      "target_digest": "3934254c963ad3f3a0e46e1cc3908cffe0474978fc4a6875129609f46f648601"
+    }
+  }
 }
